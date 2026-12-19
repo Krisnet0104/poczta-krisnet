@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-label="Makieta ekranu głównego Poczty KrisNet" font-family="'Segoe UI', Arial, sans-serif">
+  <title>Makieta ekranu głównego Poczty KrisNet</title>
+  <!-- Makieta układu interfejsu, nie zrzut z działającego programu. -->
+  <rect width="1280" height="760" fill="#ffffff"/>
+
+  <!-- Pasek przycisków -->
+  <rect width="1280" height="56" fill="#0d213d"/>
+  <g font-size="17" font-weight="bold" fill="#ffffff">
+    <rect x="16" y="11" width="92" height="34" rx="7" fill="#0f5b6e"/>
+    <text x="30" y="34">Napisz</text>
+    <rect x="120" y="11" width="104" height="34" rx="7" fill="#0f5b6e"/>
+    <text x="136" y="34">Odśwież</text>
+    <rect x="236" y="11" width="128" height="34" rx="7" fill="#0f5b6e"/>
+    <text x="252" y="34">Odpowiedz</text>
+    <rect x="376" y="11" width="116" height="34" rx="7" fill="#0f5b6e"/>
+    <text x="392" y="34">Wszystkim</text>
+    <rect x="504" y="11" width="104" height="34" rx="7" fill="#0f5b6e"/>
+    <text x="520" y="34">Prześlij</text>
+    <rect x="620" y="11" width="76" height="34" rx="7" fill="#0f5b6e"/>
+    <text x="636" y="34">Usuń</text>
+    <rect x="708" y="11" width="150" height="34" rx="7" fill="#0f5b6e"/>
+    <text x="724" y="34">Nieprzeczytana</text>
+    <rect x="870" y="11" width="128" height="34" rx="7" fill="#0f5b6e"/>
+    <text x="886" y="34">Dodaj konto</text>
+  </g>
+
+  <!-- Konta i foldery -->
+  <rect y="56" width="300" height="704" fill="#071a30"/>
+  <g fill="#ffffff" font-size="20">
+    <text x="20" y="102" font-weight="bold">📬 Wszystkie konta</text>
+    <text x="20" y="146" font-weight="bold">konto@krisnet.com.pl</text>
+    <rect x="8" y="164" width="284" height="38" fill="#0f5b6e"/>
+    <text x="44" y="190">Odebrane (3)</text>
+    <text x="44" y="232">Wysłane</text>
+    <text x="44" y="274">Spam</text>
+    <text x="44" y="316">Usunięte</text>
+    <text x="44" y="358">Robocze</text>
+    <text x="20" y="414">inne@przykład.pl</text>
+    <text x="44" y="456">Odebrane (1)</text>
+    <text x="44" y="498">Wysłane</text>
+  </g>
+
+  <!-- Lista wiadomości -->
+  <rect x="300" y="56" width="980" height="330" fill="#eef3f8"/>
+  <g font-size="18" fill="#334155">
+    <text x="324" y="92" font-weight="bold">Nadawca</text>
+    <text x="580" y="92" font-weight="bold">Temat</text>
+    <text x="1140" y="92" font-weight="bold">Data</text>
+  </g>
+  <rect x="308" y="106" width="964" height="54" fill="#cfe9f2"/>
+  <g font-size="20" fill="#0f172a">
+    <circle cx="336" cy="133" r="7" fill="#0891b2"/>
+    <text x="358" y="140" font-weight="bold">Jan Kowalski</text>
+    <text x="580" y="140" font-weight="bold">Spotkanie w piątek</text>
+    <text x="1140" y="140" fill="#64748b">09:41</text>
+
+    <circle cx="336" cy="196" r="7" fill="#0891b2"/>
+    <text x="358" y="203" font-weight="bold">KrisNet</text>
+    <text x="580" y="203" font-weight="bold">Alert pogodowy</text>
+    <text x="1140" y="203" fill="#64748b">08:15</text>
+
+    <circle cx="336" cy="259" r="7" fill="#cbd5e1"/>
+    <text x="358" y="266">Anna Nowak</text>
+    <text x="580" y="266">Faktura za grudzień</text>
+    <text x="1140" y="266" fill="#64748b">wczoraj</text>
+
+    <circle cx="336" cy="322" r="7" fill="#cbd5e1"/>
+    <text x="358" y="329">Sklep</text>
+    <text x="580" y="329">Potwierdzenie zamówienia</text>
+    <text x="1140" y="329" fill="#64748b">wczoraj</text>
+  </g>
+  <line x1="300" y1="386" x2="1280" y2="386" stroke="#94a3b8" stroke-width="2"/>
+
+  <!-- Podgląd treści -->
+  <g fill="#0f172a">
+    <text x="332" y="438" font-size="30" font-weight="bold">Spotkanie w piątek</text>
+    <text x="332" y="472" font-size="18" fill="#64748b">Od: Jan Kowalski</text>
+    <text x="332" y="522" font-size="21">Dzień dobry,</text>
+    <text x="332" y="556" font-size="21">potwierdzam spotkanie w piątek o godzinie 10:00.</text>
+    <text x="332" y="590" font-size="21">Proszę zabrać dokumenty.</text>
+    <text x="332" y="656" font-size="21">Pozdrawiam</text>
+  </g>
+  <text x="1090" y="728" font-size="16" fill="#94a3b8">makieta interfejsu</text>
+</svg>

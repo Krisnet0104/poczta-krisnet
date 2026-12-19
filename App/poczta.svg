@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Ikona Poczty KrisNet">
+  <title>Poczta KrisNet</title>
+  <!-- Źródło ikony aplikacji i instalatora. Pliki poczta.ico i poczta.png
+       generuje tools/generuj-grafike.py podczas budowania. -->
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#050d1d"/>
+  <rect x="36" y="76" width="184" height="116" rx="16" fill="#0d213d"
+        stroke="#67e8f9" stroke-width="14"/>
+  <polyline points="44,88 128,152 212,88" fill="none" stroke="#67e8f9"
+            stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="204" cy="58" r="26" fill="#fbbf24" stroke="#050d1d" stroke-width="8"/>
+</svg>
