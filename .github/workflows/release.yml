@@ -93,6 +93,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $plik = Get-ChildItem installer\Output\*.exe | Select-Object -First 1
-          gh release create "${{ github.ref_name }}" $plik.FullName `
-            --title "Poczta KrisNet ${{ steps.version.outputs.version }}" `
-            --notes "Instalator Poczty KrisNet na Windows. Pobierz plik Poczta-KrisNet-Setup-${{ steps.version.outputs.version }}.exe i uruchom go. Program jest darmowy i otwartoźródłowy (licencja MIT)."
+          gh release view "${{ github.ref_name }}" *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload "${{ github.ref_name }}" $plik.FullName --clobber
+          } else {
+            gh release create "${{ github.ref_name }}" $plik.FullName `
+              --title "Poczta KrisNet ${{ steps.version.outputs.version }}" `
+              --notes "Instalator Poczty KrisNet na Windows. Pobierz plik Poczta-KrisNet-Setup-${{ steps.version.outputs.version }}.exe i uruchom go. Program jest darmowy i otwartoźródłowy (licencja MIT)."
+          }
