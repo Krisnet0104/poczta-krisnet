@@ -1,0 +1,98 @@
+name: Release
+
+# Wydanie powstaje po wypchnięciu tagu, np. v1.0.0.
+# Artefakt jest budowany w GitHub Actions z kodu repozytorium —
+# to jest forma pliku zgłaszana do podpisu SignPath Foundation.
+# Każde wydanie wymaga ręcznego zatwierdzenia przez Approvera
+# (patrz sekcja "Code signing policy" w README).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Wersja wydania, np. 1.0.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Ustal wersję
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $v = "${{ inputs.version }}"
+          } else {
+            $v = "${{ github.ref_name }}".TrimStart("v")
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Wersja: $v"
+
+      - name: Zainstaluj .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Zainstaluj Pythona (generowanie ikony)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Wygeneruj ikonę z SVG
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python tools/generuj-grafike.py
+
+      - name: Testy logiki
+        run: dotnet run --project Testy -c Release
+
+      - name: Publikuj aplikację Windows x64
+        run: >
+          dotnet publish App/App.csproj -c Release -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=none
+          -p:Version=${{ steps.version.outputs.version }}
+          -o publish
+
+      - name: Zbuduj instalator (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc "/DMyAppVersion=${{ steps.version.outputs.version }}" installer\poczta-krisnet.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Zapisz instalator jako artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: Poczta-KrisNet-Setup-${{ steps.version.outputs.version }}
+          path: installer/Output/*.exe
+          if-no-files-found: error
+
+      - name: Opublikuj GitHub Release
+        if: github.event_name == 'push'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $plik = Get-ChildItem installer\Output\*.exe | Select-Object -First 1
+          gh release create "${{ github.ref_name }}" $plik.FullName `
+            --title "Poczta KrisNet ${{ steps.version.outputs.version }}" `
+            --notes "Instalator Poczty KrisNet na Windows. Pobierz plik Poczta-KrisNet-Setup-${{ steps.version.outputs.version }}.exe i uruchom go. Program jest darmowy i otwartoźródłowy (licencja MIT)."
